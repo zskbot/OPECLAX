@@ -14,13 +14,19 @@ jobs:
   validate:
     name: Typecheck, lint and build
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
-      - run: npm run typecheck
-      - run: npm run lint
-      - run: npm run build
-      - run: npm run build:worker
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: TypeScript
+        run: npm run typecheck
+      - name: ESLint
+        run: npm run lint
+      - name: Next.js build
+        run: npm run build
+      - name: OpenNext Worker build
+        run: npm run build:worker
