@@ -14,11 +14,11 @@ export function getIntegrationSnapshots(): IntegrationSnapshot[] {
   return integrations.map((item) => {
     if (item.id === "cloudflare") return {
       id: item.id, name: item.name, state: cloudflareReady ? "connected" : "pending",
-      capabilities: ["workers:read"], note: cloudflareReady ? "Read-only credentials detected" : "Read-only runtime credentials are not configured"
+      capabilities: ["workers:scripts:read"], note: cloudflareReady ? "Credentials configured; scope and API access still require verification" : "Read-only runtime credentials are not configured"
     };
     if (item.id === "gitlab") return {
       id: item.id, name: item.name, state: gitlabReady ? "connected" : "pending",
-      capabilities: ["projects:read", "pipelines:read"], note: gitlabReady ? "Read-only pipeline access configured" : "Read-only runtime credentials are not configured"
+      capabilities: ["projects:read", "pipelines:read"], note: gitlabReady ? "Credentials configured; API access still requires verification" : "Read-only runtime credentials are not configured"
     };
     return {
       id: item.id, name: item.name, state: "connected",
