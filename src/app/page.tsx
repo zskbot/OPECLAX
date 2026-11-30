@@ -40,7 +40,7 @@ export default function Home() {
             {integrationItems.map(item=><div className="integration-row" key={item.id}><span className={"integration-icon integration-icon--"+item.id}>{item.id==="cloudflare"?<Cloud size={18}/>:item.id==="github"?<Github size={18}/>:<GitBranch size={18}/>}</span><span className="integration-copy"><b>{item.name}</b><small>{item.note}</small></span><Status tone={item.state==="verified"?"green":item.state==="configured"?"amber":"muted"}>{item.state==="verified"?"Verified":item.state==="configured"?"Configured · verify":"Pending verification"}</Status></div>)}
           </div></section>
           <section className="section-block" id="deployments"><div className="section-heading compact"><div><div className="eyebrow">RELEASE CONTROL</div><h2>Deployment posture</h2></div><Status tone="amber">Restricted</Status></div>
-            <div className="deployment-callout"><div className="deploy-icon"><LockKeyhole size={18}/></div><div><b>Production promotion is disabled</b><p>Build and verification workflows must target Preview or staging. No deployment is triggered by this repository update.</p></div></div>
+            <div className="deployment-callout"><div className="deploy-icon"><LockKeyhole size={18}/></div><div><b>Production promotion is disabled</b><p>Branch Preview URLs are enabled behind Cloudflare Access. The branch deployment is still pending build verification; no Production deployment is triggered.</p></div></div>
             <div className="deployment-facts"><div><span>Default target</span><b>Preview / staging</b></div><div><span>Production</span><b className="text-amber">Approval required</b></div><div><span>DNS / domains</span><b>Out of scope</b></div></div>
           </section>
         </div>

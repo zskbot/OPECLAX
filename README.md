@@ -251,7 +251,8 @@ This repository is an evolving Control Plane foundation, not yet a fully operati
 - Dashboard, managed-project registry, baseline API routes and deny-by-default policy are present.
 - GitHub public repository metadata is readable.
 - Cloudflare and GitLab have read-only adapter foundations; live access is not considered verified until credentials and real API responses are tested.
-- Preview deployment orchestration and end-to-end verification remain under implementation.
+- Cloudflare Worker Preview URL availability is enabled for `opeclax` and protected by the existing `All preview URLs` Cloudflare Access application.
+- The branch Preview command is configured, but no OPECLAX branch Preview deployment has been created or verified yet.
 - No Production deployment is implied by a successful source commit or CI workflow registration.
 
 **CI runner note:** a GitHub Actions job that terminates with `runner_id: 0` and no executed steps has not run the build. This is a runner allocation / Actions execution issue, not a passing or failing application build. Resolve runner availability before reporting build verification.
