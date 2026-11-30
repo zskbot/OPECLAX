@@ -1,5 +1,7 @@
 name: Worker Preview
 on:
+  push:
+    branches: ["feat/control-plane-foundation-20261130"]
   workflow_dispatch:
     inputs:
       confirm_preview:
@@ -15,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preview:
-    if: github.ref != 'refs/heads/main' && inputs.confirm_preview == 'PREVIEW'
+    if: github.ref != 'refs/heads/main' && (github.event_name == 'push' || inputs.confirm_preview == 'PREVIEW')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: preview
