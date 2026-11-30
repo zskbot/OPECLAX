@@ -147,6 +147,7 @@ Use credentials with read-only scopes for inventory and pipeline inspection. Do 
 | `npm run build` | Build the Next.js application |
 | `npm run build:worker` | Build the OpenNext Cloudflare Worker bundle |
 | `npm run preview:worker` | Run the local OpenNext Worker preview |
+| `npm run preview:worker:remote` | Build and create/update the current branch's Cloudflare Worker Preview |
 
 Run the checks before opening or updating a pull request:
 
@@ -156,6 +157,8 @@ npm run lint
 npm run build
 npm run build:worker
 npm run preview:worker
+# Remote branch Preview — run only after Preview access and credentials are verified
+npm run preview:worker:remote
 ```
 
 ## Application routes and API
@@ -202,6 +205,8 @@ The pipeline adapter reads the latest pipelines for the configured project. Use 
 An integration is **configured** only when the required environment variables exist. It is **verified** only after a live authenticated request succeeds. These states must remain distinct in the UI.
 
 ## Preview-first release workflow
+
+Cloudflare Workers Previews use the `previews` block in `wrangler.jsonc` and require Wrangler 4.135.0 or later. This project uses `wrangler preview` for branch Previews; `preview_urls` is intentionally not used because it enables Version URLs, which use the Worker version's existing resources rather than an isolated branch Preview. See the [Workers Previews guide](https://developers.cloudflare.com/workers/previews/) and [workflow comparison](https://developers.cloudflare.com/workers/previews/compare-workflows/).
 
 1. Open a focused feature branch; do not develop directly on `main`.
 2. Run typecheck, lint, Next.js build and OpenNext Worker build.

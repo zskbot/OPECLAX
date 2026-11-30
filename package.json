@@ -1,8 +1,35 @@
 {
-  "name":"opeclax-control-plane","version":"0.1.0","private":true,
-  "description":"OPECLAX central control plane for managed developer infrastructure and projects.",
-  "scripts":{"dev":"next dev","build":"next build","build:worker":"opennextjs-cloudflare build","preview:worker":"opennextjs-cloudflare preview","typecheck":"tsc --noEmit","lint":"eslint ."},
-  "dependencies":{"lucide-react":"^0.468.0","next":"^15.5.7","react":"^19.1.0","react-dom":"^19.1.0"},
-  "devDependencies":{"@eslint/eslintrc":"^3.3.1","@opennextjs/cloudflare":"^1.6.5","@types/node":"^22.15.30","@types/react":"^19.1.8","@types/react-dom":"^19.1.7","eslint":"^9.28.0","eslint-config-next":"^15.5.7","typescript":"^5.9.2","wrangler":"^4.20.0"},
-  "engines":{"node":">=20.0.0"}
+  "name": "opeclax-control-plane",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OPECLAX central control plane for managed developer infrastructure and projects.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "build:worker": "opennextjs-cloudflare build",
+    "preview:worker": "opennextjs-cloudflare preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "preview:worker:remote": "opennextjs-cloudflare build && wrangler preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "next": "^15.5.7",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@opennextjs/cloudflare": "^1.6.5",
+    "@types/node": "^22.15.30",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.7",
+    "eslint": "^9.28.0",
+    "eslint-config-next": "^15.5.7",
+    "typescript": "^5.9.2",
+    "wrangler": "^4.135.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
 }

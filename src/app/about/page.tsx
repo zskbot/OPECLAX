@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Boxes, Cable, Cloud, GitBranch, ShieldCheck, Workflow } from "lucide-react";
+import { ArrowUpRight, Boxes, Cable, Cloud, GitBranch , Workflow } from "lucide-react";
 
 const principles = [
   { title: "One shared control plane", body: "OPECLAX coordinates projects and infrastructure from one operational layer. It does not create a separate admin application for every integration.", icon: Workflow },
