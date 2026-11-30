@@ -148,6 +148,7 @@ Use credentials with read-only scopes for inventory and pipeline inspection. Do 
 | `npm run build:worker` | Build the OpenNext Cloudflare Worker bundle |
 | `npm run preview:worker` | Run the local OpenNext Worker preview |
 | `npm run preview:worker:remote` | Build and create/update the current branch's Cloudflare Worker Preview |
+| GitHub Actions `Worker Preview` | Manually deploy a branch Preview after typing `PREVIEW`; then verify the Access login gate |
 
 Run the checks before opening or updating a pull request:
 
@@ -206,7 +207,7 @@ An integration is **configured** only when the required environment variables ex
 
 ## Preview-first release workflow
 
-Cloudflare Workers Previews use the `previews` block in `wrangler.jsonc` and require Wrangler 4.135.0 or later. This project uses `wrangler preview` for branch Previews; `preview_urls` is intentionally not used because it enables Version URLs, which use the Worker version's existing resources rather than an isolated branch Preview. See the [Workers Previews guide](https://developers.cloudflare.com/workers/previews/) and [workflow comparison](https://developers.cloudflare.com/workers/previews/compare-workflows/).
+Cloudflare Workers Previews use the `previews` block in `wrangler.jsonc` and require Wrangler 4.135.0 or later. The manual GitHub Actions workflow requires the repository variable `CLOUDFLARE_ACCOUNT_ID` and the secret `CLOUDFLARE_PREVIEW_API_TOKEN` (Workers Scripts Write, scoped to the intended account). It deploys only the selected non-main branch and verifies that unauthenticated requests are redirected by Cloudflare Access. This project uses `wrangler preview` for branch Previews; `preview_urls` is intentionally not used because it enables Version URLs, which use the Worker version's existing resources rather than an isolated branch Preview. See the [Workers Previews guide](https://developers.cloudflare.com/workers/previews/) and [workflow comparison](https://developers.cloudflare.com/workers/previews/compare-workflows/).
 
 1. Open a focused feature branch; do not develop directly on `main`.
 2. Run typecheck, lint, Next.js build and OpenNext Worker build.
@@ -220,6 +221,7 @@ Cloudflare Workers Previews use the `previews` block in `wrangler.jsonc` and req
 ### Preview verification checklist
 
 - [ ] CI runner actually starts and executes workflow steps.
+- [ ] The manual `Worker Preview` workflow is dispatched only from a non-main branch with explicit `PREVIEW` confirmation.
 - [ ] TypeScript, lint and Next.js build pass.
 - [ ] OpenNext Worker bundle builds successfully.
 - [ ] Worker Preview URL availability is enabled only behind the existing All preview URLs Access application.
