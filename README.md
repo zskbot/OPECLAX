@@ -222,6 +222,7 @@ Cloudflare Workers Previews use the `previews` block in `wrangler.jsonc` and req
 - [ ] CI runner actually starts and executes workflow steps.
 - [ ] TypeScript, lint and Next.js build pass.
 - [ ] OpenNext Worker bundle builds successfully.
+- [ ] Worker Preview URL availability is enabled only behind the existing All preview URLs Access application.
 - [ ] Preview deployment is associated with the intended commit SHA.
 - [ ] Cloudflare Access remains enabled.
 - [ ] `/api/health` returns the expected application status.
