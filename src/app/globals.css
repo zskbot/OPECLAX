@@ -35,3 +35,5 @@
   .mobile-nav-group a svg{color:var(--cyan)}
   .topbar{justify-content:flex-start;gap:10px}.top-actions{margin-left:auto}
 }
+
+.mobile-menu[open]>summary{position:fixed;top:17px;right:15px;z-index:31;background:#101519;border-color:#52646b}
