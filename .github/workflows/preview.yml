@@ -3,13 +3,6 @@ on:
   push:
     branches: ["feat/control-plane-foundation-20261130"]
   workflow_dispatch:
-    inputs:
-      confirm_preview:
-        description: "Type PREVIEW to deploy this branch to an isolated Cloudflare Worker Preview"
-        required: true
-        type: choice
-        options:
-          - PREVIEW
 permissions:
   contents: read
 concurrency:
@@ -17,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preview:
-    if: github.ref != 'refs/heads/main' && (github.event_name == 'push' || inputs.confirm_preview == 'PREVIEW')
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     environment: preview

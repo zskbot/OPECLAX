@@ -149,7 +149,7 @@ Use credentials with read-only scopes for inventory and pipeline inspection. Do 
 | `npm run build:worker` | Build the OpenNext Cloudflare Worker bundle |
 | `npm run preview:worker` | Run the local OpenNext Worker preview |
 | `npm run preview:worker:remote` | Build and create/update the current branch's Cloudflare Worker Preview |
-| GitHub Actions `Worker Preview` | Create/update the named feature-branch Preview on push, or manually dispatch with `PREVIEW` confirmation; then verify the Access login gate |
+| GitHub Actions `Worker Preview` | Create/update the named feature-branch Preview on push or manual dispatch; then verify the Access login gate |
 
 Run the checks before opening or updating a pull request:
 
