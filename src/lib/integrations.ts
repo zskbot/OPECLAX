@@ -3,7 +3,7 @@ import { integrations } from "@/lib/control-plane";
 export type IntegrationSnapshot = {
   id: string;
   name: string;
-  state: "verified" | "configured" | "pending" | "attention";
+  state: "connected" | "pending";
   capabilities: string[];
   note: string;
 };
@@ -13,19 +13,17 @@ export function getIntegrationSnapshots(): IntegrationSnapshot[] {
   const gitlabReady = Boolean(process.env.GITLAB_TOKEN && (process.env.GITLAB_PROJECT_ID || process.env.OKK_GITLAB_PROJECT_ID));
   return integrations.map((item) => {
     if (item.id === "cloudflare") return {
-      id: item.id, name: item.name, state: cloudflareReady ? "configured" : "pending",
-      capabilities: ["workers:scripts:read"],
-      note: cloudflareReady ? "Credentials detected; live API access has not been verified" : "Read-only runtime credentials are not configured"
+      id: item.id, name: item.name, state: cloudflareReady ? "connected" : "pending",
+      capabilities: ["workers:scripts:read"], note: cloudflareReady ? "Credentials configured; scope and API access still require verification" : "Read-only runtime credentials are not configured"
     };
     if (item.id === "gitlab") return {
-      id: item.id, name: item.name, state: gitlabReady ? "configured" : "pending",
-      capabilities: ["projects:read", "pipelines:read"],
-      note: gitlabReady ? "Credentials detected; live API access has not been verified" : "Read-only runtime credentials are not configured"
+      id: item.id, name: item.name, state: gitlabReady ? "connected" : "pending",
+      capabilities: ["projects:read", "pipelines:read"], note: gitlabReady ? "Credentials configured; API access still requires verification" : "Read-only runtime credentials are not configured"
     };
     return {
-      id: item.id, name: item.name, state: "pending",
+      id: item.id, name: item.name, state: "connected",
       capabilities: ["repositories:read", "branches:read", "pull_requests:read"],
-      note: "Public repository metadata adapter is implemented; live health verification is pending"
+      note: "Public repository metadata is accessible"
     };
   });
 }

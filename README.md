@@ -33,19 +33,19 @@ The brand is provided as editable, resolution-independent SVG assets.
 
 | Asset | Path | Intended use |
 | --- | --- | --- |
-| Primary brand logo | \`public/brand/opeclax-logo-horizontal.svg\` | README, website header, presentations |
-| Brand symbol | \`public/brand/opeclax-symbol.svg\` | Brand mark, compact header |
-| App icon | \`public/brand/opeclax-app-icon.svg\` | App tile, pinned shortcut |
-| Docs logo | \`public/brand/opeclax-docs-logo.svg\` | Documentation navigation |
-| Pages logo | \`public/brand/opeclax-pages-logo.svg\` | Product / introduction pages |
-| Favicon | \`src/app/icon.svg\` | Browser tab and app metadata |
-| Social preview | \`public/brand/opeclax-social-card.svg\` | Repository and link preview artwork |
+| Primary brand logo | `public/brand/opeclax-logo-horizontal.svg` | README, website header, presentations |
+| Brand symbol | `public/brand/opeclax-symbol.svg` | Brand mark, compact header |
+| App icon | `public/brand/opeclax-app-icon.svg` | App tile, pinned shortcut |
+| Docs logo | `public/brand/opeclax-docs-logo.svg` | Documentation navigation |
+| Pages logo | `public/brand/opeclax-pages-logo.svg` | Product / introduction pages |
+| Favicon | `src/app/icon.svg` | Browser tab and app metadata |
+| Social preview | `public/brand/opeclax-social-card.svg` | Repository and link preview artwork |
 
 The visual system uses a near-black surface, fine graphite borders, a restrained cyan accent and a geometric orchestration mark. Do not redraw the logo with text-only approximations when the supplied SVG is available.
 
 ## Platform architecture
 
-\`\`\`mermaid
+```mermaid
 flowchart TB
   Owner[Workspace owner / ADMIN] --> CP[OPECLAX Control Plane]
   CP --> IAM[Identity & Access]
@@ -61,7 +61,7 @@ flowchart TB
   Projects --> Services[AIEngine · Provider Registry · Browser Adapters]
   Preview --> Verify[Preview Verification]
   Verify --> Audit
-\`\`\`
+```
 
 ### Control modules
 
@@ -108,20 +108,20 @@ A project marked *source mapping pending* is a registry entry only. It is not ev
 
 ### Install and run locally
 
-\`\`\`bash
+```bash
 git clone https://github.com/zskbot/OPECLAX.git
 cd OPECLAX
 npm install
 npm run dev
-\`\`\`
+```
 
 Open [http://localhost:3000](http://localhost:3000).
 
 ### Environment configuration
 
-Create a local \`.env.local\` file. Never commit it.
+Create a local `.env.local` file. Never commit it.
 
-\`\`\`dotenv
+```dotenv
 # Cloudflare read-only inventory adapter
 CLOUDFLARE_ACCOUNT_ID=
 CLOUDFLARE_API_TOKEN=
@@ -133,7 +133,7 @@ GITLAB_TOKEN=
 
 # Privileged Preview operations remain disabled unless separately authorized.
 OPECLAX_ALLOW_PREVIEW_OPERATIONS=false
-\`\`\`
+```
 
 Use credentials with read-only scopes for inventory and pipeline inspection. Do not paste tokens, cookies or private keys into issues, pull requests, chat, screenshots or logs. Production credentials must not be reused for local development.
 
@@ -141,22 +141,22 @@ Use credentials with read-only scopes for inventory and pipeline inspection. Do 
 
 | Command | Purpose |
 | --- | --- |
-| \`npm run dev\` | Start the local Next.js development server |
-| \`npm run typecheck\` | Run TypeScript checks |
-| \`npm run lint\` | Run ESLint |
-| \`npm run build\` | Build the Next.js application |
-| \`npm run build:worker\` | Build the OpenNext Cloudflare Worker bundle |
-| \`npm run preview:worker\` | Run the local OpenNext Worker preview |
+| `npm run dev` | Start the local Next.js development server |
+| `npm run typecheck` | Run TypeScript checks |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Build the Next.js application |
+| `npm run build:worker` | Build the OpenNext Cloudflare Worker bundle |
+| `npm run preview:worker` | Run the local OpenNext Worker preview |
 
 Run the checks before opening or updating a pull request:
 
-\`\`\`bash
+```bash
 npm run typecheck
 npm run lint
 npm run build
 npm run build:worker
 npm run preview:worker
-\`\`\`
+```
 
 ## Application routes and API
 
@@ -164,26 +164,26 @@ npm run preview:worker
 
 | Route | Purpose |
 | --- | --- |
-| \`/\` | Control Plane dashboard |
-| \`/about\` | Product introduction, principles and architecture |
-| \`/docs\` | Documentation home |
-| \`/docs/architecture\` | Control Plane architecture and managed projects |
-| \`/docs/integrations\` | Integration setup and least-privilege requirements |
-| \`/docs/preview\` | Preview build, deployment and verification lifecycle |
-| \`/docs/security\` | Identity, secrets, authorization and audit policy |
+| `/` | Control Plane dashboard |
+| `/about` | Product introduction, principles and architecture |
+| `/docs` | Documentation home |
+| `/docs/architecture` | Control Plane architecture and managed projects |
+| `/docs/integrations` | Integration setup and least-privilege requirements |
+| `/docs/preview` | Preview build, deployment and verification lifecycle |
+| `/docs/security` | Identity, secrets, authorization and audit policy |
 
 ### API endpoints
 
 | Endpoint | Method | Purpose |
 | --- | --- | --- |
-| \`/api/health\` | GET | Runtime health snapshot |
-| \`/api/projects\` | GET | Managed project registry |
-| \`/api/integrations\` | GET | Integration configuration/readiness summary |
-| \`/api/github/repositories\` | GET | Public repository metadata for mapped projects |
-| \`/api/cloudflare/workers\` | GET | Cloudflare Worker inventory (requires read-only credentials) |
-| \`/api/gitlab/pipelines\` | GET | GitLab pipeline inventory (requires read-only credentials) |
+| `/api/health` | GET | Runtime health snapshot |
+| `/api/projects` | GET | Managed project registry |
+| `/api/integrations` | GET | Integration configuration/readiness summary |
+| `/api/github/repositories` | GET | Public repository metadata for mapped projects |
+| `/api/cloudflare/workers` | GET | Cloudflare Worker inventory (requires read-only credentials) |
+| `/api/gitlab/pipelines` | GET | GitLab pipeline inventory (requires read-only credentials) |
 
-A successful \`/api/health\` response confirms the health route is responding; it does **not** prove that every integration or privileged operation is available.
+A successful `/api/health` response confirms the health route is responding; it does **not** prove that every integration or privileged operation is available.
 
 ## Integration contracts
 
@@ -203,7 +203,7 @@ An integration is **configured** only when the required environment variables ex
 
 ## Preview-first release workflow
 
-1. Open a focused feature branch; do not develop directly on \`main\`.
+1. Open a focused feature branch; do not develop directly on `main`.
 2. Run typecheck, lint, Next.js build and OpenNext Worker build.
 3. Publish a Preview deployment only through an explicitly approved Preview workflow.
 4. Preserve Cloudflare Access and the existing authentication boundary.
@@ -219,8 +219,8 @@ An integration is **configured** only when the required environment variables ex
 - [ ] OpenNext Worker bundle builds successfully.
 - [ ] Preview deployment is associated with the intended commit SHA.
 - [ ] Cloudflare Access remains enabled.
-- [ ] \`/api/health\` returns the expected application status.
-- [ ] \`/api/projects\` returns the registered projects.
+- [ ] `/api/health` returns the expected application status.
+- [ ] `/api/projects` returns the registered projects.
 - [ ] Cloudflare and GitLab live adapter checks return real API evidence or a clear not-configured response.
 - [ ] Protected operations reject unauthenticated and non-ADMIN requests.
 - [ ] No Production, DNS, nameserver or domain settings were changed.
@@ -248,7 +248,7 @@ This repository is an evolving Control Plane foundation, not yet a fully operati
 - Preview deployment orchestration and end-to-end verification remain under implementation.
 - No Production deployment is implied by a successful source commit or CI workflow registration.
 
-**CI runner note:** a GitHub Actions job that terminates with \`runner_id: 0\` and no executed steps has not run the build. This is a runner allocation / Actions execution issue, not a passing or failing application build. Resolve runner availability before reporting build verification.
+**CI runner note:** a GitHub Actions job that terminates with `runner_id: 0` and no executed steps has not run the build. This is a runner allocation / Actions execution issue, not a passing or failing application build. Resolve runner availability before reporting build verification.
 
 ## Project governance
 

@@ -5,7 +5,7 @@ Thank you for helping improve OPECLAX. The project is the shared Control Plane f
 ## Before opening a change
 
 1. Read [README.md](README.md) and [SECURITY.md](SECURITY.md).
-2. Use a focused feature or fix branch. Do not commit directly to \`main\`.
+2. Use a focused feature or fix branch. Do not commit directly to `main`.
 3. Confirm the change belongs to the OPECLAX Control Plane or a managed-project integration.
 4. Keep the diff scoped and document any new environment variables or permissions.
 
@@ -13,13 +13,13 @@ Thank you for helping improve OPECLAX. The project is the shared Control Plane f
 
 Use Node.js 20 or later (22 recommended).
 
-\`\`\`bash
+```bash
 npm install
 npm run typecheck
 npm run lint
 npm run build
 npm run build:worker
-\`\`\`
+```
 
 If a command cannot be run, state that clearly in the pull request. Do not report unexecuted checks as passing.
 

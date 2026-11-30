@@ -8,7 +8,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: opeclax-ci-\${{ github.ref }}
+  group: opeclax-ci-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   validate:
