@@ -1,0 +1,61 @@
+name: Worker Preview
+on:
+  push:
+    branches: ["feat/control-plane-foundation-20261130"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: opeclax-preview-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: preview
+    env:
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PREVIEW_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: TypeScript and lint
+        run: |
+          npm run typecheck
+          npm run lint
+      - name: Build application and Worker
+        run: |
+          npm run build
+          npm run build:worker
+      - name: Create isolated branch Preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "Missing GitHub variable: CLOUDFLARE_ACCOUNT_ID"; exit 1; }
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "Missing GitHub secret: CLOUDFLARE_PREVIEW_API_TOKEN"; exit 1; }
+          LOG_FILE="$(mktemp)"
+          npm run preview:worker:remote 2>&1 | tee "$LOG_FILE"
+          PREVIEW_URL="$(grep -Eo 'https://[[:alnum:]._-]+\.workers\.dev' "$LOG_FILE" | tail -n 1 || true)"
+          test -n "$PREVIEW_URL" || { echo "Wrangler did not report a workers.dev Preview URL."; exit 1; }
+          echo "PREVIEW_URL=$PREVIEW_URL" >> "$GITHUB_ENV"
+          echo "Created or updated branch Preview: $PREVIEW_URL"
+      - name: Verify Cloudflare Access remains in front of Preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          HEADERS="$(mktemp)"
+          STATUS="$(curl --silent --show-error --output /dev/null --dump-header "$HEADERS" --write-out '%{http_code}' --max-redirs 0 "$PREVIEW_URL/api/health")"
+          if [ "$STATUS" != "302" ]; then
+            echo "Expected Cloudflare Access to intercept unauthenticated Preview health request with HTTP 302; received $STATUS."
+            exit 1
+          fi
+          if ! grep -qiE '^location: .*cloudflareaccess\.com|^location: .*/cdn-cgi/access/login' "$HEADERS"; then
+            echo "The 302 response did not identify a Cloudflare Access login destination."
+            exit 1
+          fi
+          echo "Access gate verified. Application endpoint health still requires an authenticated session."
