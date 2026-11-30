@@ -37,3 +37,7 @@
 }
 
 .mobile-menu[open]>summary{position:fixed;top:17px;right:15px;z-index:31;background:#101519;border-color:#52646b}
+
+
+.top-text-link{font:10px "DM Mono",monospace;color:#9aaab1;letter-spacing:.05em}.top-text-link:hover{color:#bcebf0}
+@media(max-width:760px){.top-text-link{font-size:9px}.top-actions{gap:11px}}
