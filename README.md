@@ -128,7 +128,8 @@ CLOUDFLARE_API_TOKEN=
 
 # GitLab read-only pipeline adapter
 GITLAB_BASE_URL=https://gitlab.com
-GITLAB_PROJECT_ID=
+# Existing OKK GitLab mirror project (huynhthuongg2505/okk)
+OKK_GITLAB_PROJECT_ID=89591622
 GITLAB_TOKEN=
 
 # Privileged Preview operations remain disabled unless separately authorized.
