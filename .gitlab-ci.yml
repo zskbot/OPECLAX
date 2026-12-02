@@ -1,22 +1,22 @@
+image: node:22-bookworm-slim
+
 stages:
   - validate
   - build
 
-default:
-  image: node:22-bookworm-slim
-  interruptible: true
-  cache:
-    key:
-      files:
-        - package-lock.json
-    paths:
-      - .npm/
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
+    - when: never
 
 variables:
-  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  GIT_DEPTH: "1"
   NEXT_TELEMETRY_DISABLED: "1"
 
 .node_job:
+  interruptible: true
+  timeout: 60m
   before_script:
     - node --version
     - npm --version
@@ -51,8 +51,3 @@ worker_build:
     - lint
   script:
     - npm run build:worker
-
-workflow:
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-    - if: '$CI_COMMIT_BRANCH'
